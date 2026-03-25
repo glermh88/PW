@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Simples</title>
+</head>
+<body>
+
+    <h1>Calculadora</h1>
+
+    <input type="number" id="num1" placeholder="Número 1">
+    <input type="number" id="num2" placeholder="Número 2">
+
+    <br><br>
+
+    <button onclick="somar()">+</button>
+    <button onclick="subtrair()">-</button>
+    <button onclick="multiplicar()">*</button>
+    <button onclick="dividir()">/</button>
+
+    <h2 id="resultado">Resultado: </h2>
+
+    <script>
+        function pegarValores() {
+            let n1 = parseFloat(document.getElementById("num1").value);
+            let n2 = parseFloat(document.getElementById("num2").value);
+            return { n1, n2 };
+        }
+
+        function mostrarResultado(valor) {
+            document.getElementById("resultado").innerText = "Resultado: " + valor;
+        }
+
+        function somar() {
+            let { n1, n2 } = pegarValores();
+            mostrarResultado(n1 + n2);
+        }
+
+        function subtrair() {
+            let { n1, n2 } = pegarValores();
+            mostrarResultado(n1 - n2);
+        }
+
+        function multiplicar() {
+            let { n1, n2 } = pegarValores();
+            mostrarResultado(n1 * n2);
+        }
+
+        function dividir() {
+            let { n1, n2 } = pegarValores();
+            if (n2 === 0) {
+                mostrarResultado("Não pode dividir por zero");
+            } else {
+                mostrarResultado(n1 / n2);
+            }
+        }
+    </script>
+
+</body>
+</html>
